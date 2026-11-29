@@ -1,134 +1,53 @@
 import { NextResponse } from "next/server";
+import { TG_RAW_URL, type TgLatest } from "@/lib/tg-store";
 
-// Public Telegram channel whose latest post is shown on the homepage.
-// The /s/ prefix forces the public web preview (HTML, no auth required).
-const CHANNEL = "vaan_one";
-const PREVIEW_URL = `https://t.me/s/${CHANNEL}`;
+// Public read used by the homepage card. Returns the latest Telegram channel
+// post that the webhook (/api/telegram/webhook) committed to
+// data/tg-latest.json. The file is read from GitHub raw so the homepage sees
+// the newest committed post without waiting for a redeploy.
+//
+// Why not fetch t.me/s/vaan_one directly here? The channel has "Restrict saving
+// content" on, so that public preview is empty. Instead the @vaanone_bot admin
+// receives each new post via a Telegram webhook and persists it here.
 
-// Revalidate every 5 minutes (ISR) — the homepage reads this route, so the
-// latest Telegram post appears within ~5 min of being published.
 export const runtime = "nodejs";
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
-export type TgMessage = {
-  text: string;
-  date: string | null; // ISO datetime, e.g. 2026-11-29T11:36:19+00:00
-  dateLabel: string | null; // Telegram's formatted label, e.g. "11:36" or "Nov 28"
-  link: string | null; // direct link to the post
-};
+// CDN-cache the response for 60s so concurrent visitors don't each hit raw.
+const CC = "public, s-maxage=60, stale-while-revalidate=300";
 
-export type TgResponse = {
+const FALLBACK: TgLatest = {
   channel: {
-    name: string;
-    username: string;
-    url: string;
-    bio: string | null;
-  };
-  message: TgMessage | null;
-  fetchedAt: string;
+    name: "VAAN.ONE",
+    username: "vaan_one",
+    url: "https://t.me/vaan_one",
+    bio: null,
+  },
+  message: null,
+  updatedAt: null,
 };
-
-function decodeEntities(s: string): string {
-  return s
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&#x27;/g, "'")
-    .replace(/&nbsp;/g, " ");
-}
-
-// Convert the inner HTML of a message text bubble into plain text, keeping
-// line breaks (<br>, </p>) and link text but dropping other markup.
-function textFromHtml(html: string): string {
-  let t = html.replace(/<br\s*\/?>/gi, "\n");
-  t = t.replace(/<\/p>/gi, "\n");
-  t = t.replace(/<a [^>]*>(.*?)<\/a>/gi, "$1");
-  t = t.replace(/<[^>]+>/g, "");
-  t = decodeEntities(t);
-  t = t.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
-  return t;
-}
 
 export async function GET() {
-  const fallbackChannel = {
-    name: "VAAN.ONE",
-    username: CHANNEL,
-    url: `https://t.me/${CHANNEL}`,
-    bio: null as string | null,
-  };
-
   try {
-    const res = await fetch(PREVIEW_URL, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36",
-        Accept: "text/html,application/xhtml+xml",
-        "Accept-Language": "en-US,en;q=0.9",
-      },
-      redirect: "follow",
-      next: { revalidate: 300 },
-    });
-
+    const res = await fetch(`${TG_RAW_URL}?_=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) {
       return NextResponse.json(
-        { channel: fallbackChannel, message: null, fetchedAt: new Date().toISOString() },
-        { status: 200, headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } }
+        { ...FALLBACK, fetchedAt: new Date().toISOString() },
+        { status: 200, headers: { "Cache-Control": CC } },
       );
     }
-
-    const html = await res.text();
-
-    const name =
-      html.match(/<meta property="og:title" content="([^"]*)"/)?.[1] ?? fallbackChannel.name;
-    const bioRaw =
-      html.match(/<meta property="og:description" content="([^"]*)"/)?.[1] ?? null;
-    const bio = bioRaw ? decodeEntities(bioRaw).replace(/\t/g, " ") : null;
-
-    // Each post lives in a .tgme_widget_message_wrap block; capture them all.
-    const wraps =
-      html.match(
-        /<div class="tgme_widget_message_wrap[^"]*">[\s\S]*?(?=<div class="tgme_widget_message_wrap|<\/section>)/g
-      ) ?? [];
-
-    // Walk backwards from the newest post to find the last one that has text
-    // (skip media-only / sticker posts).
-    let message: TgMessage | null = null;
-    for (const w of [...wraps].reverse()) {
-      const textHtml = w.match(
-        /<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/
-      );
-      const dt = w.match(/<time[^>]*datetime="([^"]*)"[^>]*>([^<]*)<\/time>/);
-      const link = w.match(/<a class="tgme_widget_message_date"[^>]*href="([^"]*)"/)?.[1] ?? null;
-      const text = textHtml ? textFromHtml(textHtml[1]) : "";
-      if (text) {
-        message = {
-          text,
-          date: dt?.[1] ?? null,
-          dateLabel: dt?.[2] ?? null,
-          link,
-        };
-        break;
-      }
-    }
-
-    const body: TgResponse = {
-      channel: { name, username: CHANNEL, url: fallbackChannel.url, bio },
-      message,
+    const data = (await res.json()) as TgLatest;
+    const body = {
+      channel: data.channel ?? FALLBACK.channel,
+      message: data.message ?? null,
+      updatedAt: data.updatedAt ?? null,
       fetchedAt: new Date().toISOString(),
     };
-
-    return NextResponse.json(body, {
-      status: 200,
-      headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" },
-    });
+    return NextResponse.json(body, { status: 200, headers: { "Cache-Control": CC } });
   } catch {
-    // Network / parse failure — return a safe 200 with no message so the
-    // homepage card can render its fallback state.
     return NextResponse.json(
-      { channel: fallbackChannel, message: null, fetchedAt: new Date().toISOString() },
-      { status: 200, headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120" } }
+      { ...FALLBACK, fetchedAt: new Date().toISOString() },
+      { status: 200, headers: { "Cache-Control": CC } },
     );
   }
 }
