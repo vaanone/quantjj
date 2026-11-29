@@ -295,7 +295,7 @@ function SRCard({ entry }: { entry: SRLevel }) {
           <span className="text-xs text-white/50">{entry.date}</span>
         </div>
       </div>
-      {/* Paired rows — Resistance on the left, Support on the right, one row per level */}
+      {/* Paired rows — Support on the left, Resistance on the right, one row per level */}
       <div className="space-y-2">
         {(
           [
@@ -305,8 +305,8 @@ function SRCard({ entry }: { entry: SRLevel }) {
           ] as const
         ).map((row) => (
           <div key={row.n} className="grid grid-cols-2 gap-2">
-            <LevelCell label={`Resistance ${row.n}`} value={row.r} tone="resistance" />
             <LevelCell label={`Support ${row.n}`} value={row.s} tone="support" />
+            <LevelCell label={`Resistance ${row.n}`} value={row.r} tone="resistance" />
           </div>
         ))}
       </div>

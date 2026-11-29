@@ -359,27 +359,13 @@ export default function AdminPage() {
               </label>
             </div>
 
-            {/* S/R grid: 3 rows of (Support, Resistance) */}
+            {/* S/R grid: 3 rows of (Resistance, Support) */}
             {[
               { label: "I", sVal: s1, setS: setS1, rVal: r1, setR: setR1 },
               { label: "II", sVal: s2, setS: setS2, rVal: r2, setR: setR2 },
               { label: "III", sVal: s3, setS: setS3, rVal: r3, setR: setR3 },
             ].map((row) => (
               <div key={row.label} className="grid gap-4 sm:grid-cols-2">
-                <label className="block">
-                  <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#75D380]">
-                    Support {row.label}
-                  </span>
-                  <input
-                    type="number"
-                    step="0.00001"
-                    inputMode="decimal"
-                    value={row.sVal}
-                    onChange={(e) => row.setS(e.target.value)}
-                    placeholder="e.g. 1048.50"
-                    className="w-full rounded-md border border-white/15 bg-[#0D141B] px-3 py-2 font-mono text-sm text-white outline-none focus:border-[#75D380]"
-                  />
-                </label>
                 <label className="block">
                   <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-red-400">
                     Resistance {row.label}
@@ -392,6 +378,20 @@ export default function AdminPage() {
                     onChange={(e) => row.setR(e.target.value)}
                     placeholder="e.g. 1075.00"
                     className="w-full rounded-md border border-white/15 bg-[#0D141B] px-3 py-2 font-mono text-sm text-white outline-none focus:border-red-400"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#75D380]">
+                    Support {row.label}
+                  </span>
+                  <input
+                    type="number"
+                    step="0.00001"
+                    inputMode="decimal"
+                    value={row.sVal}
+                    onChange={(e) => row.setS(e.target.value)}
+                    placeholder="e.g. 1048.50"
+                    className="w-full rounded-md border border-white/15 bg-[#0D141B] px-3 py-2 font-mono text-sm text-white outline-none focus:border-[#75D380]"
                   />
                 </label>
               </div>
@@ -471,11 +471,11 @@ export default function AdminPage() {
                         <div className="mb-1 text-[10px] uppercase tracking-wider text-white/40">
                           Level {row.l}
                         </div>
-                        <div className="text-[11px] text-[#75D380]">
-                          S: <span className="font-mono">{fmt(row.s)}</span>
-                        </div>
                         <div className="text-[11px] text-red-400">
                           R: <span className="font-mono">{fmt(row.r)}</span>
+                        </div>
+                        <div className="text-[11px] text-[#75D380]">
+                          S: <span className="font-mono">{fmt(row.s)}</span>
                         </div>
                       </div>
                     ))}
