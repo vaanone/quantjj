@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mail, Settings } from "lucide-react";
+import { Mail, Settings, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PriceTicker } from "@/components/price-ticker";
 import { EconomicCalendar } from "@/components/economic-calendar";
@@ -26,6 +26,10 @@ function fmt(n: number | null): string {
 export default function Home() {
   const [levels, setLevels] = useState<SRLevel[]>([]);
   const [loading, setLoading] = useState(true);
+  const [tg, setTg] = useState<{
+    channel: { name: string; username: string; url: string; bio: string | null };
+    message: { text: string; dateLabel: string | null; link: string | null } | null;
+  } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -39,6 +43,23 @@ export default function Home() {
         /* network error — leave empty, the empty state shows */
       })
       .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Latest Telegram channel post (shown in the hero card).
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/telegram`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        if (cancelled) return;
+        if (data && data.channel) setTg(data);
+      })
+      .catch(() => {
+        /* network error — leave tg null so the card stays hidden */
+      });
     return () => {
       cancelled = true;
     };
@@ -116,6 +137,35 @@ export default function Home() {
             </span>
             <span className="text-xs uppercase tracking-wider text-[#75D380]">Live Levels Updated Daily</span>
           </div>
+
+          {/* Latest Telegram channel post — auto-updates from t.me/vaan_one */}
+          {tg && (
+            <a
+              href={tg.message?.link ?? tg.channel.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mx-auto mb-8 block w-full max-w-2xl rounded-xl border border-[#229ED9]/25 bg-[#0D141B]/80 p-4 text-left backdrop-blur transition-colors hover:border-[#229ED9]/50"
+            >
+              <div className="flex items-center gap-2 text-[11px]">
+                <Send className="h-3.5 w-3.5 shrink-0 text-[#229ED9]" aria-hidden="true" />
+                <span className="font-semibold uppercase tracking-wider text-[#229ED9]">Telegram</span>
+                <span className="text-white/25">·</span>
+                <span className="truncate text-white/70">{tg.channel.name}</span>
+                <span className="ml-auto shrink-0 text-white/40">@{tg.channel.username}</span>
+              </div>
+              <p className="mt-2.5 line-clamp-5 text-sm leading-relaxed text-white/85 whitespace-pre-line">
+                {tg.message
+                  ? tg.message.text
+                  : "Follow @vaan_one for daily Vaan Pivot levels, technical analysis, and forex & NSE updates."}
+              </p>
+              <div className="mt-2.5 flex items-center justify-between text-[11px] text-white/40">
+                <span>{tg.message?.dateLabel ?? "Latest channel update"}</span>
+                <span className="text-[#229ED9] group-hover:underline">
+                  View on Telegram →
+                </span>
+              </div>
+            </a>
+          )}
 
           <h2 className="text-5xl font-bold tracking-tight sm:text-7xl">
             <span className="bg-gradient-to-r from-red-500 via-[#75D380] to-[#60D2D5] bg-clip-text text-transparent">
