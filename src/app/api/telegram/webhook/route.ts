@@ -123,12 +123,8 @@ async function persistPost(args: {
 
 export async function POST(req: Request) {
   // 1. Authenticity: only accept requests from Telegram's servers.
-  //    TEMPORARY: a header carrying GITHUB_TOKEN bypasses the IP check so the
-  //    forward-seed path can be simulated from outside Telegram. Remove after
-  //    the forward handler is verified.
   const ip = clientIp(req);
-  const testBypass = req.headers.get("x-tg-test") === process.env.GITHUB_TOKEN;
-  if (!testBypass && !isTelegramIp(ip)) {
+  if (!isTelegramIp(ip)) {
     return NextResponse.json({ ok: false, reason: "forbidden" }, { status: 403 });
   }
 
