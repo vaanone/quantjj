@@ -54,3 +54,7 @@ server.log
 # Skills directory
 /skills/upload/
 upload/
+
+# Telegram MTProto session files + local helper scripts (may contain creds — never commit)
+.session/
+scripts/
