@@ -5,6 +5,12 @@
     "url": "https://t.me/vaan_one",
     "bio": null
   },
-  "message": null,
-  "updatedAt": null
+  "message": {
+    "text": "[forward-seed self-test] simulated existing post — will be reverted",
+    "date": "2026-11-30T06:02:16.000Z",
+    "dateLabel": "Nov 30, 11:32",
+    "link": "https://t.me/vaan_one/125",
+    "messageId": 125
+  },
+  "updatedAt": "2026-11-30T06:02:16.919Z"
 }
