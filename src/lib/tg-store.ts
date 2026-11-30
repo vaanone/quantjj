@@ -25,6 +25,7 @@ export interface TgMessage {
   date: string | null; // ISO datetime
   dateLabel: string | null; // human label, e.g. "Nov 29, 11:36" (IST)
   link: string | null; // direct permalink to the post
+  messageId?: number; // original Telegram message_id; used to reject older forwards
 }
 
 export interface TgLatest {
