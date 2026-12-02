@@ -18,9 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VAAN.ONE — Smart Trading. Quantitative Solutions.",
+  title: "VAAN.ONE — Quantitative Solutions for Smart Trading",
   description:
-    "Forex trading and quantitative development by VAAN.ONE — MT4/MT5 Expert Advisors, Amibroker AFL, Telegram buy/sell signals, and algorithmic trading solutions.",
+    "Quantitative Solutions for Smart Trading by VAAN.ONE — Forex trading, quantitative analysis, MT4/MT5 development, AmiBroker AFL, Telegram buy/sell signals, and algorithmic trading solutions.",
   keywords: [
     "forex trading",
     "quantitative trading",
@@ -73,7 +73,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#070D12",
+  themeColor: "#0A0A0A",
 };
 
 export default function RootLayout({

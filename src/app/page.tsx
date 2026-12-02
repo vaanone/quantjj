@@ -107,7 +107,7 @@ export default function Home() {
                 VAAN.ONE
               </h1>
               <p className="text-[11px] leading-tight text-white/50">
-                Smart Trading. Quantitative Solutions.
+                Quantitative Solutions for Smart Trading.
               </p>
             </div>
           </a>
@@ -176,7 +176,7 @@ export default function Home() {
             </span>
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-xl font-medium text-[#FF2A3C] sm:text-2xl">
-            Smart Trading. Quantitative Solutions.
+            Quantitative Solutions for Smart Trading.
           </p>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg">
             Forex trading and quantitative development — combining trading
@@ -408,7 +408,7 @@ export default function Home() {
               VAAN.ONE
             </span>
             <span className="hidden text-xs text-white/50 sm:inline">
-              · Smart Trading. Quantitative Solutions.
+              · Quantitative Solutions for Smart Trading.
             </span>
           </div>
           <div className="flex items-center gap-3">
