@@ -75,7 +75,7 @@ const services: Service[] = [
     n: "06",
     title: "Auto Trading Tool",
     icon: Bot,
-    body: "Autotrading tools for forex and other markets.",
+    body: "Provides automated trading solutions for Forex and financial markets using MT4 and MT5 platforms.",
     bullets: [],
   },
 ];
