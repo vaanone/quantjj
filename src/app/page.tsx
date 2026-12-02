@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { PriceTicker } from "@/components/price-ticker";
 
-// Brand palette — red (#C8102E) + gold (#D4AF37) accents on matte black (#0A0A0A).
+// Brand palette — red (#FF2A3C) + gold (#D4AF37) accents on matte black (#0A0A0A).
 
 type Service = {
   n: string;
@@ -114,19 +114,19 @@ export default function Home() {
           <div className="flex items-center gap-6">
             <a
               href="#services"
-              className="hidden text-sm text-white/60 transition-colors hover:text-[#C8102E] sm:block"
+              className="hidden text-sm text-white/60 transition-colors hover:text-[#FF2A3C] sm:block"
             >
               Services
             </a>
             <a
               href="#expertise"
-              className="hidden text-sm text-white/60 transition-colors hover:text-[#C8102E] sm:block"
+              className="hidden text-sm text-white/60 transition-colors hover:text-[#FF2A3C] sm:block"
             >
               Expertise
             </a>
             <a
               href="#connect"
-              className="hidden text-sm text-white/60 transition-colors hover:text-[#C8102E] sm:block"
+              className="hidden text-sm text-white/60 transition-colors hover:text-[#FF2A3C] sm:block"
             >
               Contact
             </a>
@@ -149,9 +149,9 @@ export default function Home() {
               backgroundSize: "60px 60px",
             }}
           />
-          <div className="animate-float-slow absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#C8102E]/12 blur-[80px]" />
+          <div className="animate-float-slow absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#FF2A3C]/12 blur-[80px]" />
           <div className="animate-float-medium absolute -right-20 top-40 h-96 w-96 rounded-full bg-[#D4AF37]/15 blur-[100px]" />
-          <div className="animate-pulse-glow absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-[#C8102E]/8 blur-[90px]" />
+          <div className="animate-pulse-glow absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-[#FF2A3C]/8 blur-[90px]" />
         </div>
 
         <div className="relative mx-auto max-w-4xl">
@@ -160,22 +160,22 @@ export default function Home() {
             <PriceTicker />
           </div>
 
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-[#C8102E]/30 bg-[#C8102E]/10 px-4 py-1.5">
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-[#FF2A3C]/30 bg-[#FF2A3C]/10 px-4 py-1.5">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C8102E] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C8102E]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF2A3C] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF2A3C]" />
             </span>
-            <span className="text-xs uppercase tracking-wider text-[#C8102E]">
+            <span className="text-xs uppercase tracking-wider text-[#FF2A3C]">
               Forex · Quant · Automation
             </span>
           </div>
 
           <h2 className="text-5xl font-bold tracking-tight sm:text-7xl">
-            <span className="bg-gradient-to-r from-[#C8102E] via-red-600 to-[#D4AF37] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#FF2A3C] via-red-500 to-[#D4AF37] bg-clip-text text-transparent">
               VAAN.ONE
             </span>
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-xl font-medium text-[#C8102E] sm:text-2xl">
+          <p className="mx-auto mt-6 max-w-2xl text-xl font-medium text-[#FF2A3C] sm:text-2xl">
             Smart Trading. Quantitative Solutions.
           </p>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg">
@@ -190,14 +190,14 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Button className="bg-[#C8102E] px-8 py-4 text-base font-semibold text-white shadow-sm hover:bg-[#A50D26]">
+              <Button className="bg-[#FF2A3C] px-8 py-4 text-base font-semibold text-white shadow-[0_0_25px_rgba(255,42,60,0.45)] hover:bg-[#E01F2F] hover:shadow-[0_0_32px_rgba(255,42,60,0.6)]">
                 Join Telegram
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Button>
             </a>
             <a
               href="#services"
-              className="inline-flex items-center justify-center rounded-md border border-[#C8102E] bg-transparent px-8 py-4 text-base font-semibold text-[#C8102E] transition-colors hover:bg-[#C8102E]/10"
+              className="inline-flex items-center justify-center rounded-md border border-[#FF2A3C] bg-transparent px-8 py-4 text-base font-semibold text-[#FF2A3C] shadow-[0_0_12px_rgba(255,42,60,0.2)] transition-colors hover:bg-[#FF2A3C]/10"
             >
               Our Services
             </a>
@@ -208,7 +208,7 @@ export default function Home() {
       {/* ====== ABOUT ====== */}
       <section className="border-t border-white/5 px-6 py-12">
         <div className="mx-auto max-w-4xl">
-          <span className="text-xs uppercase tracking-widest text-[#C8102E]">
+          <span className="text-xs uppercase tracking-widest text-[#FF2A3C]">
             About
           </span>
           <h3 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
@@ -233,7 +233,7 @@ export default function Home() {
       <section id="services" className="border-t border-white/5 px-6 py-12">
         <div className="mx-auto max-w-6xl">
           <div className="mb-8 text-center">
-            <span className="text-xs uppercase tracking-widest text-[#C8102E]">
+            <span className="text-xs uppercase tracking-widest text-[#FF2A3C]">
               What We Do
             </span>
             <h3 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
@@ -246,13 +246,16 @@ export default function Home() {
               return (
                 <div
                   key={s.n}
-                  className="animate-fade-in-up relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-[#C8102E]/40"
+                  className="animate-fade-in-up relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-[#FF2A3C]/40"
                 >
-                  <span className="pointer-events-none absolute right-4 top-2 font-mono text-5xl font-bold text-[#C8102E]/10">
+                  <span className="pointer-events-none absolute right-4 top-2 font-mono text-5xl font-bold text-[#FF2A3C]/15">
                     {s.n}
                   </span>
-                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#C8102E]/30 bg-[#C8102E]/10 text-[#C8102E]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#FF2A3C]/30 bg-[#FF2A3C]/10 text-[#FF2A3C] shadow-[0_0_14px_rgba(255,42,60,0.25)]">
+                    <Icon
+                      className="h-5 w-5 drop-shadow-[0_0_6px_rgba(255,42,60,0.9)]"
+                      aria-hidden="true"
+                    />
                   </div>
                   <h4 className="text-lg font-bold text-white">{s.title}</h4>
                   {s.body && (
@@ -267,7 +270,7 @@ export default function Home() {
                           key={b}
                           className="flex items-start gap-2 text-sm text-white/70"
                         >
-                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#C8102E]" />
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#FF2A3C]" />
                           {b}
                         </li>
                       ))}
@@ -284,7 +287,7 @@ export default function Home() {
       <section id="expertise" className="border-t border-white/5 px-6 py-12">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 text-center">
-            <span className="text-xs uppercase tracking-widest text-[#C8102E]">
+            <span className="text-xs uppercase tracking-widest text-[#FF2A3C]">
               Capabilities
             </span>
             <h3 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
@@ -295,9 +298,9 @@ export default function Home() {
             {expertise.map((e) => (
               <div
                 key={e}
-                className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70 transition-colors hover:border-[#C8102E]/40 hover:text-white"
+                className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70 transition-colors hover:border-[#FF2A3C]/40 hover:text-white"
               >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C8102E]" />
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF2A3C]" />
                 {e}
               </div>
             ))}
@@ -308,7 +311,7 @@ export default function Home() {
       {/* ====== CONNECT ====== */}
       <section id="connect" className="border-t border-white/5 px-6 py-12">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="text-xs uppercase tracking-widest text-[#C8102E]">
+          <span className="text-xs uppercase tracking-widest text-[#FF2A3C]">
             Get In Touch
           </span>
           <h3 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
@@ -322,13 +325,16 @@ export default function Home() {
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             <a
               href="mailto:valan@outlook.com"
-              className="group flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-[#C8102E]/40"
+              className="group flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-[#FF2A3C]/40"
             >
-              <Mail className="h-6 w-6 text-[#C8102E]" aria-hidden="true" />
+              <Mail
+                className="h-6 w-6 text-[#FF2A3C] drop-shadow-[0_0_6px_rgba(255,42,60,0.9)]"
+                aria-hidden="true"
+              />
               <span className="text-xs uppercase tracking-wider text-white/50">
                 Email
               </span>
-              <span className="break-all text-sm text-white group-hover:text-[#C8102E]">
+              <span className="break-all text-sm text-white group-hover:text-[#FF2A3C]">
                 valan@outlook.com
               </span>
             </a>
@@ -336,11 +342,11 @@ export default function Home() {
               href="https://t.me/vaan_one"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-[#C8102E]/40"
+              className="group flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-[#FF2A3C]/40"
             >
               <svg
                 viewBox="0 0 24 24"
-                className="h-6 w-6 text-[#C8102E]"
+                className="h-6 w-6 text-[#FF2A3C] drop-shadow-[0_0_6px_rgba(255,42,60,0.9)]"
                 fill="currentColor"
                 aria-hidden="true"
               >
@@ -349,13 +355,13 @@ export default function Home() {
               <span className="text-xs uppercase tracking-wider text-white/50">
                 Telegram
               </span>
-              <span className="text-sm text-white group-hover:text-[#C8102E]">
+              <span className="text-sm text-white group-hover:text-[#FF2A3C]">
                 @vaan_one
               </span>
             </a>
             <div className="flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-6">
               <ExternalLink
-                className="h-6 w-6 text-[#C8102E]"
+                className="h-6 w-6 text-[#FF2A3C] drop-shadow-[0_0_6px_rgba(255,42,60,0.9)]"
                 aria-hidden="true"
               />
               <span className="text-xs uppercase tracking-wider text-white/50">
