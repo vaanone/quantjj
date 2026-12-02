@@ -308,7 +308,7 @@ export default function Home() {
 
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             <a
-              href="mailto:vaanone@outlook.com"
+              href="mailto:valan@outlook.com"
               className="group flex flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] p-6 transition-colors hover:border-[#75D380]/30"
             >
               <Mail className="h-6 w-6 text-[#75D380]" aria-hidden="true" />
@@ -316,7 +316,7 @@ export default function Home() {
                 Email
               </span>
               <span className="break-all text-sm text-white group-hover:text-[#75D380]">
-                vaanone@outlook.com
+                valan@outlook.com
               </span>
             </a>
             <a
@@ -397,8 +397,8 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-3">
             <a
-              href="mailto:vaanone@outlook.com"
-              aria-label="Email vaanone@outlook.com"
+              href="mailto:valan@outlook.com"
+              aria-label="Email valan@outlook.com"
               className="text-white/50 transition-colors hover:text-[#75D380]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
