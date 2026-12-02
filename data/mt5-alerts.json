@@ -1,0 +1,25 @@
+{
+  "alerts": [
+    {
+      "id": "seed-xauusd-buy-001",
+      "symbol": "XAUUSD",
+      "text": "Crossed above 3562.00 \u2014 bullish breakout confirmed on M15",
+      "side": "BUY",
+      "price": 3562.0,
+      "timeframe": "M15",
+      "ts": "2026-12-02T07:27:54+00:00",
+      "tsLabel": "Dec 2, 12:57"
+    },
+    {
+      "id": "seed-gbpusd-sell-001",
+      "symbol": "GBPUSD",
+      "text": "Rejected 1.3062 resistance, bearish lower-high formed",
+      "side": "SELL",
+      "price": 1.3062,
+      "timeframe": "H1",
+      "ts": "2026-12-02T06:45:54+00:00",
+      "tsLabel": "Dec 2, 12:15"
+    }
+  ],
+  "updatedAt": "2026-12-02T07:27:54+00:00"
+}
