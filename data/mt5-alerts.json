@@ -1,11 +1,21 @@
 {
   "alerts": [
     {
+      "id": "0102e4ca5296ddc5d1f7afde59450d30855ead47d4cd5d6ea352112523ca7c89",
+      "symbol": "XAUUSD",
+      "text": "Live webhook test — VaanAlert EA connected",
+      "side": "BUY",
+      "price": 3562.34,
+      "timeframe": "M15",
+      "ts": "2026-12-02T07:29:53.675Z",
+      "tsLabel": "Dec 2, 12:59"
+    },
+    {
       "id": "seed-xauusd-buy-001",
       "symbol": "XAUUSD",
-      "text": "Crossed above 3562.00 \u2014 bullish breakout confirmed on M15",
+      "text": "Crossed above 3562.00 — bullish breakout confirmed on M15",
       "side": "BUY",
-      "price": 3562.0,
+      "price": 3562,
       "timeframe": "M15",
       "ts": "2026-12-02T07:27:54+00:00",
       "tsLabel": "Dec 2, 12:57"
@@ -21,5 +31,5 @@
       "tsLabel": "Dec 2, 12:15"
     }
   ],
-  "updatedAt": "2026-12-02T07:27:54+00:00"
+  "updatedAt": "2026-12-02T07:29:53.675Z"
 }
