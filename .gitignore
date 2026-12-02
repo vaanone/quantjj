@@ -58,3 +58,9 @@ upload/
 # Telegram MTProto session files + local helper scripts (may contain creds — never commit)
 .session/
 scripts/
+
+# MT5 webhook raw token (only its SHA-256 hash is committed)
+.mt5-token
+
+# MT5 client files (embed the raw webhook token — keep local, never commit)
+download/mt5/

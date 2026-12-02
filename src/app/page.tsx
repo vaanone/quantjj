@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mail, Settings } from "lucide-react";
+import { Mail, Settings, Bell, TrendingUp, TrendingDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PriceTicker } from "@/components/price-ticker";
 import { EconomicCalendar } from "@/components/economic-calendar";
@@ -18,6 +18,17 @@ interface SRLevel {
   resistance3: number | null;
 }
 
+interface Mt5Alert {
+  id: string;
+  symbol: string;
+  text: string;
+  side: string | null; // "BUY" | "SELL" | null
+  price: number | null;
+  timeframe: string | null;
+  ts: string;
+  tsLabel: string;
+}
+
 function fmt(n: number | null): string {
   if (n === null || n === undefined || !n) return "—";
   return n >= 100 ? n.toFixed(2) : n.toFixed(5);
@@ -26,6 +37,8 @@ function fmt(n: number | null): string {
 export default function Home() {
   const [levels, setLevels] = useState<SRLevel[]>([]);
   const [loading, setLoading] = useState(true);
+  const [mt5Alerts, setMt5Alerts] = useState<Mt5Alert[]>([]);
+  const [mt5Loading, setMt5Loading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -39,6 +52,24 @@ export default function Home() {
         /* network error — leave empty, the empty state shows */
       })
       .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // MT5 live alerts (fired from the MetaTrader 5 terminal via the VaanAlert EA).
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/mt5-alerts`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        if (cancelled) return;
+        if (data && Array.isArray(data.alerts)) setMt5Alerts(data.alerts);
+      })
+      .catch(() => {
+        /* network error — leave the list empty, the empty state shows */
+      })
+      .finally(() => !cancelled && setMt5Loading(false));
     return () => {
       cancelled = true;
     };
@@ -136,6 +167,107 @@ export default function Home() {
               </Button>
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* ====== MT5 LIVE ALERTS ====== */}
+      <section id="mt5-alerts" className="relative border-t border-white/5 px-6 py-16">
+        <div className="mx-auto max-w-4xl">
+          <div className="mb-8 text-center">
+            <span className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#229ED9]">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#229ED9] opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#229ED9]" />
+              </span>
+              Live Signals
+            </span>
+            <h3 className="mt-3 text-3xl font-bold sm:text-4xl">MT5 Live Alerts</h3>
+            <p className="mx-auto mt-4 max-w-2xl text-base text-white/60">
+              Real-time alerts fired from your MetaTrader 5 terminal — price breaks and signal triggers appear here the moment they fire.
+            </p>
+          </div>
+
+          {mt5Loading ? (
+            <div className="flex justify-center py-10">
+              <div className="h-7 w-7 animate-spin rounded-full border-2 border-white/10 border-t-[#229ED9]" />
+            </div>
+          ) : mt5Alerts.length === 0 ? (
+            <div className="mx-auto max-w-xl rounded-xl border border-white/10 bg-white/[0.02] p-10 text-center">
+              <Bell className="mx-auto h-8 w-8 text-white/30" aria-hidden="true" />
+              <p className="mt-4 text-base text-white/70">No live alerts yet.</p>
+              <p className="mt-2 text-sm text-white/50">
+                Alerts from your MT5 terminal appear here in real time once the VaanAlert EA is running.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {/* Latest alert — prominent */}
+              <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0D141B]/80 p-5">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  {mt5Alerts[0].side ? (
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-bold uppercase tracking-wider ${
+                        mt5Alerts[0].side === "BUY"
+                          ? "border-[#75D380]/30 bg-[#75D380]/10 text-[#75D380]"
+                          : "border-red-500/30 bg-red-500/10 text-red-400"
+                      }`}
+                    >
+                      {mt5Alerts[0].side === "BUY" ? (
+                        <TrendingUp className="h-3 w-3" aria-hidden="true" />
+                      ) : (
+                        <TrendingDown className="h-3 w-3" aria-hidden="true" />
+                      )}
+                      {mt5Alerts[0].side}
+                    </span>
+                  ) : null}
+                  <span className="font-mono font-bold text-white">{mt5Alerts[0].symbol}</span>
+                  {mt5Alerts[0].timeframe ? (
+                    <span className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[10px] text-white/50">
+                      {mt5Alerts[0].timeframe}
+                    </span>
+                  ) : null}
+                  {mt5Alerts[0].price != null ? (
+                    <span className="font-mono text-white/70">@ {fmt(mt5Alerts[0].price)}</span>
+                  ) : null}
+                  <span className="ml-auto shrink-0 text-white/40">{mt5Alerts[0].tsLabel}</span>
+                </div>
+                <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-white/90">
+                  {mt5Alerts[0].text}
+                </p>
+              </div>
+
+              {/* Recent alerts list */}
+              {mt5Alerts.length > 1 && (
+                <ul className="divide-y divide-white/5 rounded-xl border border-white/10 bg-white/[0.02]">
+                  {mt5Alerts.slice(1, 7).map((a) => (
+                    <li key={a.id} className="flex items-center gap-3 px-4 py-3">
+                      {a.side ? (
+                        <span
+                          className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-[10px] font-bold ${
+                            a.side === "BUY" ? "bg-[#75D380]/15 text-[#75D380]" : "bg-red-500/15 text-red-400"
+                          }`}
+                        >
+                          {a.side === "BUY" ? "▲" : "▼"}
+                        </span>
+                      ) : (
+                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-white/5 text-white/40">
+                          <Bell className="h-3 w-3" aria-hidden="true" />
+                        </span>
+                      )}
+                      <span className="shrink-0 font-mono text-sm font-bold text-white/90">{a.symbol}</span>
+                      <span className="truncate text-sm text-white/70">{a.text}</span>
+                      {a.price != null ? (
+                        <span className="hidden shrink-0 font-mono text-xs text-white/50 sm:inline">
+                          @ {fmt(a.price)}
+                        </span>
+                      ) : null}
+                      <span className="ml-auto shrink-0 font-mono text-[11px] text-white/40">{a.tsLabel}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
