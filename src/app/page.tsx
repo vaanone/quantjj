@@ -7,6 +7,7 @@ import {
   Cpu,
   ArrowRight,
   ExternalLink,
+  Bot,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PriceTicker } from "@/components/price-ticker";
@@ -68,6 +69,13 @@ const services: Service[] = [
     title: "Telegram Buy/Sell Signals",
     icon: Send,
     body: "We provide Forex buy and sell trading signals through our Telegram channel, targeting up to 80% accuracy based on our trading strategy. Our signals are designed to help traders identify potential market opportunities and make informed trading decisions.",
+    bullets: [],
+  },
+  {
+    n: "06",
+    title: "Auto Trading Tool",
+    icon: Bot,
+    body: "Autotrading tools for forex and other markets.",
     bullets: [],
   },
 ];
