@@ -49,7 +49,7 @@ export function PriceTicker() {
       <div className="flex w-max animate-ticker items-center gap-8">
         {displayList.map((s, i) => {
           const isPositive = s.changePct >= 0;
-          const color = isPositive ? "text-[#00FFA3]" : "text-[#FF2A3C]";
+          const color = isPositive ? "text-[#D4AF37]" : "text-[#FF2A3C]";
           const arrow = isPositive ? "▲" : "▼";
 
           return (

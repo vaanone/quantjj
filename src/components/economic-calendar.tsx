@@ -181,7 +181,7 @@ export function EconomicCalendar() {
                   <span className="text-white/50">
                     F:{" "}
                     <span
-                      className={e.forecast ? "text-[#00FFA3]" : "text-white/30"}
+                      className={e.forecast ? "text-[#D4AF37]" : "text-white/30"}
                     >
                       {e.forecast || "—"}
                     </span>

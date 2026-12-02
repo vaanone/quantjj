@@ -73,7 +73,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#050809",
+  themeColor: "#0C0A06",
 };
 
 export default function RootLayout({
@@ -103,7 +103,7 @@ export default function RootLayout({
       </head>
       <body
         className={`${inter.variable} ${geistMono.variable} antialiased`}
-        style={{ backgroundColor: "#050809", color: "#FFFFFF" }}
+        style={{ backgroundColor: "#0C0A06", color: "#FFFFFF" }}
       >
         <ThemeProvider>
           {children}
