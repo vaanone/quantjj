@@ -103,11 +103,11 @@ export default function RootLayout({
       </head>
       <body
         className={`${inter.variable} ${geistMono.variable} antialiased`}
-        style={{ backgroundColor: "#070D12", color: "#EFF3F3" }}
+        style={{ backgroundColor: "#FFFFFF", color: "#171717" }}
       >
         <ThemeProvider>
           {children}
-          <SonnerToaster position="top-right" theme="dark" richColors closeButton />
+          <SonnerToaster position="top-right" theme="light" richColors closeButton />
           {/* Service worker registration — required by Chrome/Edge for the
               PWA install prompt to appear, and gives the app basic offline
               launch capability so the chart shell boots even with no
