@@ -82,9 +82,9 @@ export function EconomicCalendar() {
   // Skeleton while loading
   if (loading) {
     return (
-      <div className="rounded-xl border border-[#FF2A3C]/25 bg-[#FF2A3C]/[0.04] py-3">
+      <div className="rounded-xl border border-white/10 bg-white/[0.03] py-3">
         <div className="flex items-center gap-3 px-4">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#FF2A3C]/70">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-white/60">
             Economic Calendar
           </span>
           <div className="h-3 flex-1 animate-pulse rounded bg-white/5" />
@@ -103,7 +103,7 @@ export function EconomicCalendar() {
   const todayCount = events.filter((e) => e.isToday).length;
 
   return (
-    <div className="rounded-xl border border-[#FF2A3C]/25 bg-[#FF2A3C]/[0.04]">
+    <div className="rounded-xl border border-white/10 bg-white/[0.03]">
       {/* Header row — wraps to a second line on mobile */}
       <div className="flex flex-wrap items-center justify-between gap-y-1 px-4 pt-2.5">
         <div className="flex items-center gap-2">
@@ -181,7 +181,7 @@ export function EconomicCalendar() {
                   <span className="text-white/50">
                     F:{" "}
                     <span
-                      className={e.forecast ? "text-[#D4AF37]" : "text-white/30"}
+                      className={e.forecast ? "text-[#00FFA3]" : "text-white/30"}
                     >
                       {e.forecast || "—"}
                     </span>
