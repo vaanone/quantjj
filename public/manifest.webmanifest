@@ -1,7 +1,7 @@
 {
-  "name": "Vaan.One — Vaan Pivot",
-  "short_name": "Vaan.One",
-  "description": "TradingView-style candlestick chart for MT5 Excel/CSV exports, with daily pivot (support & resistance) levels and price alerts.",
+  "name": "VAAN.ONE — Smart Trading. Quantitative Solutions.",
+  "short_name": "VAAN.ONE",
+  "description": "Forex trading and quantitative development by VAAN.ONE — MT4/MT5 Expert Advisors, Amibroker AFL, Telegram buy/sell signals, and algorithmic trading solutions.",
   "id": "/",
   "start_url": "/?source=pwa",
   "scope": "/",
@@ -41,10 +41,17 @@
   ],
   "shortcuts": [
     {
-      "name": "Open Chart",
-      "short_name": "Chart",
-      "description": "Launch the live candlestick chart with Vaan Pivot levels.",
-      "url": "/?source=pwa_shortcut&open_chart=1",
+      "name": "Our Services",
+      "short_name": "Services",
+      "description": "View VAAN.ONE services — Forex, MT4/MT5, Amibroker AFL, algo trading.",
+      "url": "/?source=pwa_shortcut#services",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Join Telegram",
+      "short_name": "Telegram",
+      "description": "Open the VAAN.ONE Telegram signals channel.",
+      "url": "/?source=pwa_shortcut#connect",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     }
   ]

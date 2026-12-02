@@ -18,10 +18,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Vaan.One — Vaan Pivot",
-  description: "TradingView-style candlestick chart for MT5 Excel/CSV exports, with daily pivot (support & resistance) levels and price alerts.",
-  keywords: ["trading", "MT5", "candlestick", "support resistance", "lightweight-charts", "pivot"],
-  authors: [{ name: "Vaan One" }],
+  title: "VAAN.ONE — Smart Trading. Quantitative Solutions.",
+  description:
+    "Forex trading and quantitative development by VAAN.ONE — MT4/MT5 Expert Advisors, Amibroker AFL, Telegram buy/sell signals, and algorithmic trading solutions.",
+  keywords: [
+    "forex trading",
+    "quantitative trading",
+    "MT4",
+    "MT5",
+    "Expert Advisor",
+    "Amibroker AFL",
+    "algorithmic trading",
+    "trading signals",
+    "VAAN.ONE",
+  ],
+  authors: [{ name: "VAAN.ONE" }],
   // Link the PWA manifest so browsers know this site is installable.
   // The manifest declares icons, theme color, display mode (standalone),
   // and start_url — everything a browser needs to offer "Install App" /
@@ -42,7 +53,7 @@ export const metadata: Metadata = {
   // iOS/Android home screen with no browser chrome.
   appleWebApp: {
     capable: true,
-    title: "Vaan.One",
+    title: "VAAN.ONE",
     statusBarStyle: "black-translucent",
   },
   // Format hints for social sharing / messaging apps.
