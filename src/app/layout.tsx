@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter } from "next/font/google";
+import { Geist } from "next/font/google";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
@@ -73,7 +73,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#0C0A06",
+  themeColor: "#060E14",
 };
 
 export default function RootLayout({
@@ -102,8 +102,8 @@ export default function RootLayout({
         </Script>
       </head>
       <body
-        className={`${inter.variable} ${geistMono.variable} antialiased`}
-        style={{ backgroundColor: "#0C0A06", color: "#FFFFFF" }}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        style={{ backgroundColor: "#060E14", color: "#EEF3F3" }}
       >
         <ThemeProvider>
           {children}

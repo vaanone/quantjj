@@ -45,25 +45,25 @@ export function PriceTicker() {
   const displayList = [...symbols, ...symbols];
 
   return (
-    <div className="overflow-hidden border-y border-white/10 bg-white/[0.03] py-3">
+    <div className="overflow-hidden border-y border-white/[0.08] bg-[#0C151C] py-3">
       <div className="flex w-max animate-ticker items-center gap-8">
         {displayList.map((s, i) => {
           const isPositive = s.changePct >= 0;
-          const color = isPositive ? "text-[#D4AF37]" : "text-[#FF2A3C]";
+          const color = isPositive ? "text-[#4CD676]" : "text-[#F94144]";
           const arrow = isPositive ? "▲" : "▼";
 
           return (
             <div key={i} className="flex items-center gap-3 whitespace-nowrap">
-              <span className="font-mono text-sm font-bold text-white">
+              <span className="font-mono text-sm font-bold text-[#EEF3F3]">
                 {s.symbol}
               </span>
-              <span className="font-mono text-sm text-white/60">
+              <span className="font-mono text-sm text-[#EEF3F3]/60">
                 {s.price >= 1000 ? s.price.toFixed(2) : s.price.toFixed(5)}
               </span>
               <span className={`font-mono text-xs font-semibold ${color}`}>
                 {arrow} {Math.abs(s.changePct).toFixed(2)}%
               </span>
-              <span className="text-white/20">|</span>
+              <span className="text-[#EEF3F3]/20">|</span>
             </div>
           );
         })}
