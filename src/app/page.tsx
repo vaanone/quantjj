@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PriceTicker } from "@/components/price-ticker";
+import { EconomicCalendar } from "@/components/economic-calendar";
 
 // Brand palette — red (#FF2A3C) + gold (#D4AF37) accents on matte black (#0A0A0A).
 
@@ -158,6 +159,11 @@ export default function Home() {
           {/* Scrolling symbol price ticker */}
           <div className="mb-6">
             <PriceTicker />
+          </div>
+
+          {/* Forex Factory US high-impact (3-star) economic news */}
+          <div className="mb-6">
+            <EconomicCalendar />
           </div>
 
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-[#FF2A3C]/30 bg-[#FF2A3C]/10 px-4 py-1.5">

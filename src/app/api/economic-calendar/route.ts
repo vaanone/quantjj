@@ -186,18 +186,19 @@ export async function GET() {
       });
 
     // Strategy:
-    //   Show ONLY today's high-impact USD events. If today has none,
-    //   return an empty list — the home page panel will then show a
-    //   "No high-impact US events today" empty state.
-    //   (No upcoming-event fallback — keeps the panel focused on TODAY.)
+    //   Today's high-impact USD events first, then a look-ahead of
+    //   upcoming USD high-impact events later in the week, so the home
+    //   page panel never looks empty on light calendar days. Past
+    //   events are excluded; the list is capped to keep it compact.
     const selected: (CalendarEvent & { _timeMs: number })[] = events
       .filter(
         (e) =>
           e.country === "USD" &&
           e.impactLabel === "High" &&
-          e.isToday,
+          !e.isPast,
       )
-      .sort((a, b) => a._timeMs - b._timeMs);
+      .sort((a, b) => a._timeMs - b._timeMs)
+      .slice(0, 5);
 
     // Sort the final list by event time, then strip the internal _timeMs field.
     const cleaned: CalendarEvent[] = selected

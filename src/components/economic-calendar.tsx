@@ -37,15 +37,16 @@ const COUNTRY_FLAG: Record<string, string> = {
 };
 
 /**
- * Economic Calendar — Forex Factory style.
+ * Economic Calendar — Forex Factory feed, styled for the matte black +
+ * shining red / gold theme.
  *
- * Shows today's HIGH-impact (3-star) USD events and the next few upcoming
- * USD high-impact events. Data comes from our /api/economic-calendar route
- * which proxies the free Forex Factory fair-economy JSON feed.
+ * Shows today's HIGH-impact (3-star) USD events plus upcoming USD
+ * high-impact events later in the week. Data comes from our
+ * /api/economic-calendar route which proxies the free Forex Factory
+ * fair-economy JSON feed.
  *
- * Style: dark NOC dashboard card with neon accents, horizontally scrollable
- * so it can sit right under the price ticker without taking much vertical
- * space.
+ * Rendered in the hero above the "Forex · Quant · Automation" badge.
+ * Event cards stack vertically on mobile and scroll horizontally on sm+.
  */
 export function EconomicCalendar() {
   const [data, setData] = useState<CalendarResponse | null>(null);
@@ -69,8 +70,8 @@ export function EconomicCalendar() {
     };
 
     fetchEvents();
-    // Refresh every 1 minute so upcoming events and "today vs tomorrow"
-    // transitions stay current without user action.
+    // Refresh every 1 minute so upcoming events and "today vs later this
+    // week" transitions stay current without user action.
     const interval = setInterval(fetchEvents, 60 * 1000);
     return () => {
       cancelled = true;
@@ -81,9 +82,9 @@ export function EconomicCalendar() {
   // Skeleton while loading
   if (loading) {
     return (
-      <div className="border-y border-white/10 bg-[#0D141B] py-3">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#75D380]/60">
+      <div className="rounded-xl border border-[#FF2A3C]/25 bg-[#FF2A3C]/[0.04] py-3">
+        <div className="flex items-center gap-3 px-4">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#FF2A3C]/70">
             Economic Calendar
           </span>
           <div className="h-3 flex-1 animate-pulse rounded bg-white/5" />
@@ -94,38 +95,37 @@ export function EconomicCalendar() {
 
   const events = data?.events ?? [];
 
-  // If today has no high-impact USD events, hide the entire segment —
-  // don't render anything (no header, no "no events" message, no border).
-  // The panel will reappear automatically when an event day arrives
-  // (refreshes every 1 minute).
+  // If the feed is unreachable or the whole week has no USD high-impact
+  // events, hide the panel entirely (no header, no empty message). It
+  // reappears automatically on the next 1-minute refresh.
   if (events.length === 0) return null;
 
   const todayCount = events.filter((e) => e.isToday).length;
 
   return (
-    <div className="border-y border-white/10 bg-[#0D141B]">
-      {/* Header row — wraps to second line on mobile */}
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-1 px-4 pt-2.5">
+    <div className="rounded-xl border border-[#FF2A3C]/25 bg-[#FF2A3C]/[0.04]">
+      {/* Header row — wraps to a second line on mobile */}
+      <div className="flex flex-wrap items-center justify-between gap-y-1 px-4 pt-2.5">
         <div className="flex items-center gap-2">
           <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-500" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF2A3C] opacity-75" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#FF2A3C]" />
           </span>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#75D380]">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-white/70">
             Economic Calendar
           </span>
-          <span className="font-mono text-[10px] text-white/60">·</span>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-white/65">
+          <span className="font-mono text-[10px] text-white/30">·</span>
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#FF2A3C]">
             US 3 ★ High Impact
           </span>
         </div>
         <div className="flex items-center gap-2">
           {todayCount > 0 && (
-            <span className="rounded-full border border-red-500/30 bg-red-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-red-400">
+            <span className="rounded-full border border-[#FF2A3C]/30 bg-[#FF2A3C]/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#FF2A3C]">
               {todayCount} TODAY
             </span>
           )}
-          <span className="font-mono text-[10px] text-white/60">
+          <span className="font-mono text-[10px] text-white/40">
             IST · Source: Forex Factory
           </span>
         </div>
@@ -133,47 +133,37 @@ export function EconomicCalendar() {
 
       {/* Event list — stacks vertically on mobile, horizontal scroll on sm+ */}
       <div className="overflow-x-auto px-4 pb-2.5 pt-2 sm:block">
-        <div className="flex flex-col gap-2 sm:flex sm:w-max sm:min-w-full sm:flex-row sm:gap-2">
+        <div className="flex flex-col gap-2 sm:w-max sm:min-w-full sm:flex-row">
           {events.map((e) => {
             const flag = COUNTRY_FLAG[e.country] ?? "🏳";
-            const impactColor =
-              e.impactLabel === "High"
-                ? "text-red-400"
-                : e.impactLabel === "Medium"
-                  ? "text-amber-400"
-                  : "text-white/50";
             const stars = "★".repeat(Math.max(1, e.impactStars));
 
             return (
               <div
                 key={e.id}
-                className={`group relative flex flex-col gap-1 rounded-md border px-3 py-2 transition-colors sm:min-w-[230px] sm:max-w-[260px] ${
+                className={`flex flex-col gap-1 rounded-md border px-3 py-2 transition-colors sm:min-w-[230px] sm:max-w-[260px] ${
                   e.isToday
-                    ? "border-red-500/40 bg-red-500/5"
-                    : e.isPast
-                      ? "border-white/5 bg-white/[0.02] opacity-60"
-                      : "border-white/10 bg-white/[0.03] hover:border-[#75D380]/30 hover:bg-[#75D380]/[0.04]"
+                    ? "border-[#FF2A3C]/40 bg-[#FF2A3C]/[0.08]"
+                    : "border-white/10 bg-white/[0.03] hover:border-[#FF2A3C]/30"
                 }`}
               >
                 {/* Top row: time + date + stars */}
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-mono text-xs font-bold text-[#60D2D5]">
+                    <span className="font-mono text-xs font-bold text-white/80">
                       {e.timeIst}
                     </span>
                     <span
                       className={`rounded px-1.5 py-px font-mono text-[9px] font-bold uppercase tracking-wide ${
                         e.dateLabel === "Today"
-                          ? "bg-red-500/20 text-red-300"
-                          : e.dateLabel === "Tomorrow"
-                            ? "bg-[#75D380]/15 text-[#75D380]"
-                            : "bg-white/5 text-white/50"
+                          ? "bg-[#FF2A3C]/20 text-[#FF2A3C]"
+                          : "bg-white/5 text-white/50"
                       }`}
                     >
                       {e.dateLabel}
                     </span>
                   </div>
-                  <span className={`font-mono text-[10px] leading-none ${impactColor}`}>
+                  <span className="font-mono text-[10px] leading-none text-[#FF2A3C] drop-shadow-[0_0_4px_rgba(255,42,60,0.7)]">
                     {stars}
                   </span>
                 </div>
@@ -188,13 +178,15 @@ export function EconomicCalendar() {
 
                 {/* Forecast / Previous */}
                 <div className="mt-0.5 flex items-center gap-3 font-mono text-[10px]">
-                  <span className="text-white/60">
+                  <span className="text-white/50">
                     F:{" "}
-                    <span className={e.forecast ? "text-[#75D380]" : "text-white/30"}>
+                    <span
+                      className={e.forecast ? "text-[#D4AF37]" : "text-white/30"}
+                    >
                       {e.forecast || "—"}
                     </span>
                   </span>
-                  <span className="text-white/60">
+                  <span className="text-white/50">
                     P:{" "}
                     <span className={e.previous ? "text-white/80" : "text-white/30"}>
                       {e.previous || "—"}
@@ -204,13 +196,6 @@ export function EconomicCalendar() {
               </div>
             );
           })}
-
-          {/* Trailing helper chip — hidden on mobile, full-width row instead */}
-          <div className="flex min-w-[140px] items-center justify-center rounded-md border border-dashed border-white/10 px-3 py-2 sm:flex">
-            <span className="font-mono text-[10px] text-white/60">
-              {events.length} today
-            </span>
-          </div>
         </div>
       </div>
     </div>
