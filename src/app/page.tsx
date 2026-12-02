@@ -1,6 +1,5 @@
 import {
   Mail,
-  Settings,
   TrendingUp,
   Send,
   Code2,
@@ -10,6 +9,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PriceTicker } from "@/components/price-ticker";
 
 type Service = {
   n: string;
@@ -119,14 +119,6 @@ export default function Home() {
             >
               Contact
             </a>
-            <a
-              href="/admin"
-              aria-label="Admin"
-              title="Admin"
-              className="flex items-center justify-center rounded-md border border-[#75D380]/30 bg-[#75D380]/10 p-2 text-[#75D380] transition-colors hover:bg-[#75D380]/20"
-            >
-              <Settings className="h-5 w-5" aria-hidden="true" />
-            </a>
           </div>
         </div>
       </nav>
@@ -134,7 +126,7 @@ export default function Home() {
       {/* ====== HERO ====== */}
       <section
         id="top"
-        className="relative overflow-hidden px-6 py-24 text-center sm:py-32"
+        className="relative overflow-hidden px-6 py-16 text-center sm:py-20"
       >
         {/* Animated background */}
         <div className="pointer-events-none absolute inset-0">
@@ -152,6 +144,11 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto max-w-4xl">
+          {/* Scrolling symbol price ticker */}
+          <div className="mb-6">
+            <PriceTicker />
+          </div>
+
           <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-[#75D380]/20 bg-[#75D380]/5 px-4 py-1.5">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#75D380] opacity-75" />
@@ -198,7 +195,7 @@ export default function Home() {
       </section>
 
       {/* ====== ABOUT ====== */}
-      <section className="border-t border-white/5 px-6 py-20">
+      <section className="border-t border-white/5 px-6 py-12">
         <div className="mx-auto max-w-4xl">
           <span className="text-xs uppercase tracking-widest text-[#75D380]">
             About
@@ -222,9 +219,9 @@ export default function Home() {
       </section>
 
       {/* ====== SERVICES ====== */}
-      <section id="services" className="border-t border-white/5 px-6 py-20">
+      <section id="services" className="border-t border-white/5 px-6 py-12">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-12 text-center">
+          <div className="mb-8 text-center">
             <span className="text-xs uppercase tracking-widest text-[#75D380]">
               What We Do
             </span>
@@ -271,9 +268,9 @@ export default function Home() {
       </section>
 
       {/* ====== EXPERTISE ====== */}
-      <section id="expertise" className="border-t border-white/5 px-6 py-20">
+      <section id="expertise" className="border-t border-white/5 px-6 py-12">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-12 text-center">
+          <div className="mb-8 text-center">
             <span className="text-xs uppercase tracking-widest text-[#75D380]">
               Capabilities
             </span>
@@ -296,7 +293,7 @@ export default function Home() {
       </section>
 
       {/* ====== CONNECT ====== */}
-      <section id="connect" className="border-t border-white/5 px-6 py-20">
+      <section id="connect" className="border-t border-white/5 px-6 py-12">
         <div className="mx-auto max-w-3xl text-center">
           <span className="text-xs uppercase tracking-widest text-[#75D380]">
             Get In Touch
@@ -358,7 +355,7 @@ export default function Home() {
       </section>
 
       {/* ====== RISK DISCLAIMER ====== */}
-      <section className="border-t border-white/5 px-6 py-16">
+      <section className="border-t border-white/5 px-6 py-10">
         <div className="mx-auto max-w-3xl rounded-xl border border-[#75D380]/15 bg-[#75D380]/[0.03] p-6 sm:p-8">
           <h4 className="text-sm font-bold uppercase tracking-wider text-[#75D380]">
             Risk Disclaimer
