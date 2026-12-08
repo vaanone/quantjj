@@ -235,6 +235,13 @@ export default function Home() {
         </div>
       </nav>
 
+      {/* ====== MARKET RADAR — Forex Factory high-impact news (top) ====== */}
+      <section className="px-6 pt-5 pb-3">
+        <div className="mx-auto max-w-7xl">
+          <EconomicCalendar />
+        </div>
+      </section>
+
       {/* ====== HERO — asymmetric split ====== */}
       <section
         id="top"
@@ -493,13 +500,6 @@ export default function Home() {
               ))}
             </ul>
           </div>
-        </div>
-      </section>
-
-      {/* ====== MARKET RADAR — Forex Factory high-impact news ====== */}
-      <section className="px-6 py-4">
-        <div className="mx-auto max-w-7xl">
-          <EconomicCalendar />
         </div>
       </section>
 
