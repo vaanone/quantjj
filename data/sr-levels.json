@@ -1,5 +1,27 @@
 [
   {
+    "id": "2027-01-01-ADANIGREEN",
+    "date": "2027-01-01",
+    "symbol": "ADANIGREEN",
+    "support1": 0,
+    "resistance1": 0,
+    "support2": 0,
+    "resistance2": 0,
+    "support3": 0,
+    "resistance3": 0
+  },
+  {
+    "id": "2027-01-01-HINDALCO",
+    "date": "2027-01-01",
+    "symbol": "HINDALCO",
+    "support1": 0,
+    "resistance1": 0,
+    "support2": 0,
+    "resistance2": 0,
+    "support3": 0,
+    "resistance3": 0
+  },
+  {
     "id": "2026-12-31-ADANIGREEN",
     "date": "2026-12-31",
     "symbol": "ADANIGREEN",
